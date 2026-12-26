@@ -22,6 +22,7 @@ import {
   subscribeToAllVehicles,
   logoutUser,
   getUserProfile,
+  isAdminEmailAddress,
 } from './services/firebaseDatabase';
 import { AuthProvider } from './context/AuthContext';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -43,7 +44,7 @@ const mapRoleToDashboard = (role, email) => {
   if (role === 'cooperative_admin' || role === 'admin') {
     return 'admin';
   }
-  if (email && (email.toLowerCase() === 'govilink@admin.lk' || email.toLowerCase() === 'admin.demo@govilink.lk')) {
+  if (isAdminEmailAddress(email)) {
     return 'admin';
   }
   switch (role) {
@@ -185,7 +186,7 @@ function AppInner() {
             uid: firebaseUser.uid,
             email: firebaseUser.email,
             fullName: firebaseUser.displayName || 'GoviLink User',
-            role: firebaseUser.email?.toLowerCase() === 'govilink@admin.lk' ? 'cooperative_admin' : 'buyer',
+            role: isAdminEmailAddress(firebaseUser.email) ? 'cooperative_admin' : 'buyer',
           };
           setUserProfile(fallbackProfile);
           setCurrentRole(mapRoleToDashboard(fallbackProfile.role, fallbackProfile.email));

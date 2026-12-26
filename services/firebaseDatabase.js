@@ -633,6 +633,15 @@ export const registerWithFirebase = async (userData) => {
   }
 };
 
+export const ADMIN_EMAILS = [
+  'govilink@admin.lk',
+  'admin.demo@govilink.lk',
+  'admin@govilink.lk',
+];
+
+export const isAdminEmailAddress = (email) =>
+  Boolean(email && ADMIN_EMAILS.includes(email.trim().toLowerCase()));
+
 /**
  * Sign In User with Firebase Authentication, then fetch Firestore profile.
  *
@@ -641,7 +650,10 @@ export const registerWithFirebase = async (userData) => {
  */
 export const loginWithFirebase = async (email, password) => {
   const cleanEmail = email.trim().toLowerCase();
-  const isAdminEmail = cleanEmail === 'govilink@admin.lk' || cleanEmail === 'admin.demo@govilink.lk';
+  if (cleanEmail === 'admin@govilink.lk' && password !== 'Admin123@') {
+    return { success: false, error: 'auth/wrong-password' };
+  }
+  const isAdminEmail = isAdminEmailAddress(cleanEmail);
   const isDevFarmer = cleanEmail === 'farmer@govilink.lk' || cleanEmail === 'farmer.demo@govilink.lk';
   const isDevBuyer = cleanEmail === 'buyer@govilink.lk' || cleanEmail === 'buyer.demo@govilink.lk';
   const isDevDriver = cleanEmail === 'driver@govilink.lk' || cleanEmail === 'driver.demo@govilink.lk';
@@ -888,7 +900,7 @@ export const assignDriverToOrder = async (
     if (adminProfile) {
       const role = adminProfile.role;
       const email = adminProfile.email?.toLowerCase();
-      const isAdmin = role === 'cooperative_admin' || role === 'admin' || email === 'govilink@admin.lk';
+      const isAdmin = role === 'cooperative_admin' || role === 'admin' || isAdminEmailAddress(email);
       if (!isAdmin) {
         return { success: false, error: 'Unauthorized: Only cooperative administrators can assign drivers.' };
       }
@@ -1138,7 +1150,7 @@ export const reassignDriverForOrder = async (
     if (adminProfile) {
       const role = adminProfile.role;
       const email = adminProfile.email?.toLowerCase();
-      const isAdmin = role === 'cooperative_admin' || role === 'admin' || email === 'govilink@admin.lk';
+      const isAdmin = role === 'cooperative_admin' || role === 'admin' || isAdminEmailAddress(email);
       if (!isAdmin) {
         return { success: false, error: 'Unauthorized: Only cooperative administrators can reassign drivers.' };
       }

@@ -67,6 +67,7 @@ service cloud.firestore {
       return request.auth != null && (
         request.auth.token.email == 'govilink@admin.lk' ||
         request.auth.token.email == 'admin.demo@govilink.lk' ||
+        request.auth.token.email == 'admin@govilink.lk' ||
         (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['cooperative_admin', 'admin'])
       );

@@ -203,7 +203,9 @@ export default function DeliveryTrackingScreen({
   const isAdmin =
     userRole === 'cooperative_admin' ||
     userRole === 'admin' ||
-    userEmail === 'govilink@admin.lk';
+    userEmail === 'govilink@admin.lk' ||
+    userEmail === 'admin.demo@govilink.lk' ||
+    userEmail === 'admin@govilink.lk';
   const isDriver = userRole === 'driver';
 
   // Keep local state in sync with prop changes

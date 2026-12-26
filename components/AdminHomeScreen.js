@@ -209,7 +209,12 @@ export default function AdminHomeScreen({
   ]);
   const userRole = userProfile?.role;
   const userEmail = userProfile?.email?.toLowerCase();
-  const isAdmin = userRole === 'cooperative_admin' || userRole === 'admin' || userEmail === 'govilink@admin.lk';
+  const isAdmin =
+    userRole === 'cooperative_admin' ||
+    userRole === 'admin' ||
+    userEmail === 'govilink@admin.lk' ||
+    userEmail === 'admin.demo@govilink.lk' ||
+    userEmail === 'admin@govilink.lk';
 
   if (userProfile && !isAdmin) {
     return (
